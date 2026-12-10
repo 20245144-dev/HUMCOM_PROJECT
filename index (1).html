@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Baguio Jeepney Guide — route suggestions, popular destinations, fare reminders, and commuter tips for Baguio City.">
+
+<title>Baguio Jeepney Guide</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+scroll-behavior: smooth;
+}
+
+body {
+font-family: 'Poppins', sans-serif;
+background: #EAF2F8;
+color: #333;
+line-height: 1.6;
+}
+
+html {
+scroll-padding-top: 100px;
+}
+
+header {
+background: white;
+padding: 18px 5%;
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+position: sticky;
+top: 0;
+z-index: 100;
+box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo {
+color: #17365D;
+font-size: 21px;
+font-weight: 800;
+}
+
+nav {
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+}
+
+nav a {
+text-decoration: none;
+color: #17365D;
+font-size: 13px;
+font-weight: 600;
+padding: 8px 12px;
+border-radius: 20px;
+transition: 0.3s;
+}
+
+nav a:hover {
+background: #D8EAFA;
+}
+
+section {
+padding: 65px 7%;
+scroll-margin-top: 90px;
+}
+
+h1, h2, h3 {
+color: #17365D;
+}
+
+h1 {
+font-size: 48px;
+line-height: 1.2;
+margin-bottom: 15px;
+}
+
+h2 {
+font-size: 34px;
+text-align: center;
+margin-bottom: 15px;
+}
+
+h3 {
+margin-bottom: 10px;
+}
+
+.intro {
+text-align: center;
+max-width: 750px;
+margin: 0 auto 30px;
+}
+
+.soft {
+background: #F5F9FD;
+}
+
+.hero {
+min-height: 430px;
+display: grid;
+grid-template-columns: 1.2fr 0.8fr;
+align-items: center;
+gap: 30px;
+background: linear-gradient(120deg, #D8EAFA, #F7FBFF);
+}
+
+.hero p {
+font-size: 17px;
+margin-bottom: 15px;
+}
+
+.hero-image {
+min-height: 350px;
+background-image: url("https://media.istockphoto.com/id/471500287/photo/jeepney-in-baguio-the-philippines.jpg?s=612x612&w=0&k=20&c=HNAbi0RiEX8h3Ojl5-_vqFWFqc37WkQQ21XYsPkuRPc=");
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+border-radius: 25px;
+overflow: hidden;
+}
+
+.button {
+display: inline-block;
+background: #17365D;
+color: white;
+padding: 12px 23px;
+border-radius: 25px;
+text-decoration: none;
+font-weight: 600;
+border: none;
+cursor: pointer;
+margin-top: 12px;
+font-family: inherit;
+transition: 0.3s;
+}
+
+.button:hover {
+background: #24558A;
+transform: translateY(-2px);
+}
+
+.grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+gap: 20px;
+margin-top: 30px;
+}
+
+.card {
+background: white;
+padding: 25px;
+border-radius: 18px;
+border: 1px solid #D7E6F3;
+box-shadow: 0 5px 15px rgba(23,54,93,0.06);
+}
+
+.card h3 {
+font-size: 19px;
+}
+
+.emoji {
+font-size: 35px;
+margin-bottom: 10px;
+}
+
+.center {
+text-align: center;
+}
+
+.feature-card {
+display: block;
+text-decoration: none;
+color: #333;
+cursor: pointer;
+transition: 0.3s ease;
+}
+
+.feature-card h3 {
+color: #17365D;
+}
+
+.feature-card:hover {
+transform: translateY(-8px);
+box-shadow: 0 10px 25px rgba(23,54,93,0.15);
+border-color: #24558A;
+}
+
+.card-link {
+display: inline-block;
+color: #24558A;
+font-weight: 700;
+margin-top: 15px;
+font-size: 14px;
+}
+
+.route {
+display: flex;
+justify-content: space-between;
+gap: 10px;
+padding: 13px 0;
+border-bottom: 1px solid #DDE8F1;
+}
+
+.notice {
+background: #DCEBF8;
+border-left: 5px solid #24558A;
+padding: 15px;
+margin-top: 20px;
+border-radius: 10px;
+}
+
+.destination-card {
+transition: 0.3s;
+cursor: pointer;
+}
+
+.destination-card:hover {
+transform: translateY(-5px);
+border-color: #24558A;
+}
+
+.tip-number {
+color: #24558A;
+font-weight: 800;
+font-size: 14px;
+}
+
+.fare-table {
+width: 100%;
+border-collapse: collapse;
+margin-top: 20px;
+}
+
+.fare-table th,
+.fare-table td {
+padding: 13px;
+border-bottom: 1px solid #DDE8F1;
+text-align: left;
+}
+
+.fare-table th {
+color: #17365D;
+background: #EAF2F8;
+}
+
+form {
+max-width: 620px;
+margin: 20px auto;
+}
+
+input, textarea {
+width: 100%;
+padding: 13px;
+margin: 8px 0 15px;
+border: 1px solid #B9CDE0;
+border-radius: 10px;
+font-family: inherit;
+font-size: 14px;
+}
+
+textarea {
+height: 120px;
+resize: vertical;
+}
+
+#form-message {
+color: #24558A;
+font-weight: 600;
+margin-top: 15px;
+display: none;
+}
+
+footer {
+background: #17365D;
+color: white;
+text-align: center;
+padding: 30px 15px;
+}
+
+footer h3 {
+color: white;
+}
+
+footer p {
+margin: 5px;
+}
+
+@media (max-width: 760px) {
+
+header {
+justify-content: center;
+gap: 12px;
+}
+
+nav {
+justify-content: center;
+}
+
+.hero {
+grid-template-columns: 1fr;
+}
+
+h1 {
+font-size: 36px;
+}
+
+h2 {
+font-size: 28px;
+}
+
+section {
+padding: 45px 6%;
+}
+
+.fare-table {
+font-size: 13px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">🏔️ Baguio Jeepney Guide</div>
+
+<nav aria-label="Primary Navigation">
+<a href="#home">Home</a>
+<a href="#about">About Us</a>
+<a href="#routes">Routes</a>
+<a href="#destinations">Destinations</a>
+<a href="#fares">Fare Guide</a>
+<a href="#tips">Tips</a>
+<a href="#contact">Contact</a>
+</nav>
+
+</header>
+
+<main>
+
+<section class="hero" id="home">
+
+<div>
+
+<p><strong>EXPLORE THE CITY OF BAGUIO</strong></p>
+
+<h1>Baguio Jeepney Guide</h1>
+
+<p>
+Your simple guide to exploring Baguio City
+through jeepney routes, destinations, and
+commuting information.
+</p>
+
+<a href="#routes" class="button">Explore Routes →</a>
+
+</div>
+
+<div class="hero-image" role="img" aria-label="Jeepney in Baguio City">
+🚌
+</div>
+
+</section>
+
+<section class="soft">
+
+<h2>Explore Our Guide</h2>
+
+<p class="intro">
+Choose a category below to learn more about
+commuting around Baguio City.
+</p>
+
+<div class="grid">
+
+<a href="#routes" class="card center feature-card">
+<div class="emoji">🚌</div>
+<h3>Jeepney Routes</h3>
+<p>Find route suggestions around the city.</p>
+<span class="card-link">Explore Routes →</span>
+</a>
+
+<a href="#destinations" class="card center feature-card">
+<div class="emoji">📍</div>
+<h3>Popular Destinations</h3>
+<p>Discover places to visit in Baguio.</p>
+<span class="card-link">View Destinations →</span>
+</a>
+
+<a href="#fares" class="card center feature-card">
+<div class="emoji">💰</div>
+<h3>Fare Information</h3>
+<p>Check fare reminders before travelling.</p>
+<span class="card-link">Check Fare Guide →</span>
+</a>
+
+<a href="#tips" class="card center feature-card">
+<div class="emoji">💡</div>
+<h3>Travel Tips</h3>
+<p>Learn helpful commuting reminders.</p>
+<span class="card-link">Read Travel Tips →</span>
+</a>
+
+</div>
+
+</section>
+
+<section id="about">
+
+<h2>About Us</h2>
+
+<p class="intro">
+Welcome to Baguio Jeepney Guide!
+
+Our website helps students, residents, and tourists
+explore Baguio City through easy-to-understand
+jeepney routes and travel information.
+</p>
+
+<div class="grid">
+
+<div class="card center">
+<div class="emoji">🎯</div>
+<h3>Our Mission</h3>
+<p>
+To make commuting around Baguio easier
+and more convenient for everyone.
+</p>
+</div>
+
+<div class="card center">
+<div class="emoji">👁️</div>
+<h3>Our Vision</h3>
+<p>
+To become a helpful and reliable guide
+for people travelling around Baguio City.
+</p>
+</div>
+
+<div class="card center">
+<div class="emoji">⭐</div>
+<h3>What We Offer</h3>
+<p>
+Jeepney routes, popular destinations,
+fare information, and commuting tips.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="soft" id="routes">
+
+<h2>Jeepney Routes</h2>
+
+<p class="intro">
+Find useful route suggestions for travelling
+around Baguio City.
+</p>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>Popular Route Suggestions</h3>
+
+<div class="route">
+<span>Session Road – SM Baguio</span>
+<strong>›</strong>
+</div>
+
+<div class="route">
+<span>SM Baguio – Mines View</span>
+<strong>›</strong>
+</div>
+
+<div class="route">
+<span>Session Road – Wright Park</span>
+<strong>›</strong>
+</div>
+
+<div class="route">
+<span>Town Proper – Camp John Hay</span>
+<strong>›</strong>
+</div>
+
+<p class="notice">
+These are sample destination suggestions,
+not verified jeepney routes. Confirm the
+correct route with the driver before boarding.
+</p>
+
+</div>
+
+<div class="card center">
+
+<div class="emoji">🗺️</div>
+
+<h3>Route Map</h3>
+
+<p>
+Use a map to locate destinations and
+plan your commute.
+</p>
+
+<a href="https://www.google.com/maps/search/Baguio+City/" target="_blank" rel="noopener noreferrer" class="button">
+Open Google Maps →
+</a>
+
+</div>
+
+</div>
+
+<a href="#destinations" class="button">Explore Destinations →</a>
+
+</section>
+
+<section id="destinations">
+
+<h2>Popular Destinations</h2>
+
+<p class="intro">
+Discover popular places and attractions
+around Baguio City.
+Click a destination to view its location.
+</p>
+
+<div class="grid">
+
+<a class="card feature-card destination-card" href="https://www.google.com/maps/search/?api=1&query=Burnham+Park+Baguio" target="_blank" rel="noopener noreferrer">
+<div class="emoji">🌳</div>
+<h3>Burnham Park</h3>
+<p>A popular city park for relaxing and outdoor activities.</p>
+<span class="card-link">View Location →</span>
+</a>
+
+<a class="card feature-card destination-card" href="https://www.google.com/maps/search/?api=1&query=Session+Road+Baguio" target="_blank" rel="noopener noreferrer">
+<div class="emoji">🏙️</div>
+<h3>Session Road</h3>
+<p>A busy area known for shops, restaurants, and city activities.</p>
+<span class="card-link">View Location →</span>
+</a>
+
+<a class="card feature-card destination-card" href="https://www.google.com/maps/search/?api=1&query=Mines+View+Park+Baguio" target="_blank" rel="noopener noreferrer">
+<div class="emoji">⛰️</div>
+<h3>Mines View Park</h3>
+<p>A scenic destination with views of the surrounding mountains.</p>
+<span class="card-link">View Location →</span>
+</a>
+
+<a class="card feature-card destination-card" href="https://www.google.com/maps/search/?api=1&query=Camp+John+Hay+Baguio" target="_blank" rel="noopener noreferrer">
+<div class="emoji">🌲</div>
+<h3>Camp John Hay</h3>
+<p>A green space known for its pine trees and relaxing atmosphere.</p>
+<span class="card-link">View Location →</span>
+</a>
+
+<a class="card feature-card destination-card" href="https://www.google.com/maps/search/?api=1&query=Wright+Park+Baguio" target="_blank" rel="noopener noreferrer">
+<div class="emoji">🌼</div>
+<h3>Wright Park</h3>
+<p>A popular outdoor attraction in Baguio City.</p>
+<span class="card-link">View Location →</span>
+</a>
+
+<a class="card feature-card destination-card" href="https://www.google.com/maps/search/?api=1&query=The+Mansion+Baguio" target="_blank" rel="noopener noreferrer">
+<div class="emoji">🏛️</div>
+<h3>The Mansion</h3>
+<p>A historic landmark and familiar Baguio attraction.</p>
+<span class="card-link">View Location →</span>
+</a>
+
+</div>
+
+</section>
+
+<section class="soft" id="fares">
+
+<h2>Fare Guide</h2>
+
+<p class="intro">
+Prepare your fare and learn important
+reminders before riding a jeepney.
+</p>
+
+<div class="grid">
+
+<div class="card center">
+<div class="emoji">💵</div>
+<h3>Prepare Your Fare</h3>
+<p>Bring small bills and coins whenever possible.</p>
+</div>
+
+<div class="card center">
+<div class="emoji">🎓</div>
+<h3>Student Discounts</h3>
+<p>Ask about applicable student fare discounts and identification requirements.</p>
+</div>
+
+<div class="card center">
+<div class="emoji">ℹ️</div>
+<h3>Check Current Fares</h3>
+<p>Check the latest official fare information before travelling.</p>
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Fare Information</h3>
+
+<table class="fare-table">
+
+<tr>
+<th>Passenger Type</th>
+<th>Fare Information</th>
+</tr>
+
+<tr>
+<td>Regular Passenger</td>
+<td>Check current official rate</td>
+</tr>
+
+<tr>
+<td>Student</td>
+<td>Applicable student discount</td>
+</tr>
+
+<tr>
+<td>Senior Citizen / PWD</td>
+<td>Applicable statutory discount</td>
+</tr>
+
+</table>
+
+<p class="notice">
+Actual fares depend on the route and current
+official fare regulations. Confirm with the
+operator before travelling.
+</p>
+
+</div>
+
+</section>
+
+<section id="tips">
+
+<h2>Commuter Tips & Guide</h2>
+
+<p class="intro">
+Travel smarter with these helpful commuting tips.
+</p>
+
+<div class="grid">
+
+<div class="card">
+<div class="tip-number">TIP 01</div>
+<div class="emoji">🚌</div>
+<h3>Know Your Route</h3>
+<p>Check the jeepney signboard and ask if it passes your destination.</p>
+</div>
+
+<div class="card">
+<div class="tip-number">TIP 02</div>
+<div class="emoji">🪙</div>
+<h3>Prepare Exact Fare</h3>
+<p>Keep small bills or coins ready when possible.</p>
+</div>
+
+<div class="card">
+<div class="tip-number">TIP 03</div>
+<div class="emoji">🕒</div>
+<h3>Avoid Rush Hours</h3>
+<p>Allow extra travel time during busy commuting hours.</p>
+</div>
+
+<div class="card">
+<div class="tip-number">TIP 04</div>
+<div class="emoji">🛡️</div>
+<h3>Stay Safe</h3>
+<p>Keep your belongings secure and follow the driver's instructions.</p>
+</div>
+
+</div>
+
+<div class="center">
+<a href="#contact" class="button">Send Us a Suggestion →</a>
+</div>
+
+</section>
+
+<section class="soft" id="contact">
+
+<h2>Contact Us</h2>
+
+<p class="intro">
+Have a question or suggestion?
+Send us a message!
+</p>
+
+<div class="card">
+
+<form id="contactForm">
+
+<label for="name">Your Name</label>
+<input type="text" id="name" placeholder="Enter your name" required>
+
+<label for="email">Email Address</label>
+<input type="email" id="email" placeholder="Enter your email" required>
+
+<label for="message">Your Message</label>
+<textarea id="message" placeholder="Write your message here..." required></textarea>
+
+<button type="submit" class="button">
+Send Message →
+</button>
+
+<p id="form-message">
+Thank you for your message! This is a demo form.
+</p>
+
+</form>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+
+<h3>Baguio Jeepney Guide</h3>
+
+<p>Know Your Route, Enjoy Your Ride!</p>
+
+<p>© 2026 Baguio Jeepney Guide | School Project</p>
+
+<a href="#home" class="button" style="background:white;color:#17365D;">
+Back to Top ↑
+</a>
+
+</footer>
+
+
+<script>
+
+document.getElementById("contactForm").addEventListener("submit", function(event) {
+
+event.preventDefault();
+
+document.getElementById("form-message").style.display = "block";
+
+this.reset();
+
+});
+
+</script>
+
+</body>
+</html>

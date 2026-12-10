@@ -1,5 +1,9 @@
 # Baguio Jeepney Guide
 
+# Baguio Jeepney Guide
+**Name:**Nile Chester Taeza
+**Section:** IDA4  
+**Theme:** Baguio Jeepney Guide
 A simple responsive web guide for exploring Baguio City through sample jeepney route suggestions, popular destinations, fare reminders, and commuter tips.
 
 ## Sections Included

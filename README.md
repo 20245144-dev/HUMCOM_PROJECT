@@ -12,3 +12,8 @@ A simple responsive web guide for exploring Baguio City through sample jeepney r
 
 ## Note
 Sample routes and fare reminders are for general reference only. Always confirm active jeepney routes and current official fares with the driver or operator before boarding.
+
+
+## Running Locally
+1. Clone or download the repository files.
+2. Open `index.html` in any modern web browser.
